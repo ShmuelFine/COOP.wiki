@@ -86,9 +86,9 @@ for creating an object:
 ```c
 CREATE_OBJECT(/*class name:*/Rectangle, /*instance name:*/Rect), /*ctor params:*/ 10, 3);
 ```
-And for calling a function:
+And for calling a function, use the FUN and CALL macros:
 ```c
-FUN(&Rect, GetArea), & retVal CALL;
+FUN(pointer_to_instance, func_name), func_params,comman,delimited,list CALL;
 ```
 e.g  (taken from ClassUnitTest.c file in the COOP_C_TestProxy project):
 ```c
@@ -99,7 +99,7 @@ IMPL_FUN(Rectangle_SanityTest)
 
 	// Act
 	int retVal = 0;
-	FUN(&Rect, GetArea), & retVal CALL;
+	FUN(/*pointer to instance:*/&Rect, /*func. name:*/GetArea), /*func. params:*/ &retVal CALL;
 	
 	// Assert
 	ASSERT(retVal == 10 * 3);
