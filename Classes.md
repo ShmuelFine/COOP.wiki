@@ -1,7 +1,10 @@
 # Classes
 
 ## In the H file:
-
+```c
+#ifndef __MY__RECTANGLE__H__
+#define __MY__RECTANGLE__H__
+```
 First include coop.h:
 ```c
 #include "coop.h"
@@ -9,7 +12,7 @@ First include coop.h:
 Then, we define the class name and member fields:
 In this example we define a class named "Rectangle":
 ```c
-	DEF_CLASS(Rectangle)
+	DEF_CLASS(Rectangle);
 	// Define member fields here. e.g:
 	int hight;
 	int width;
@@ -19,7 +22,7 @@ In the following section, we define our member functions.
 First of all, in the first line, we define c'tor params, 
 and then, each function is defined with FUNCTION_PTR macro:
 ```c
-	FUNCTIONS(Rectangle, /*ctor params:*/ int hight, int width)
+	FUNCTIONS(Rectangle, /*ctor params:*/ int hight, int width);
 	FUNCTION_PTR(Rectangle, /*func. name:*/ GetSideLength, /*func. params:*/int side_idx, int * ret_val);
 	FUNCTION_PTR(Rectangle, /*func. name:*/ GetArea, /*func. params:*/ int * ret_val);
 	END_FUNCTIONS(Rectangle);
@@ -55,13 +58,13 @@ FUNCTION_IMPL(Rectangle, GetArea, int* ret_val)
 {
 	*ret_val= _this->hight * _this->width;
 }
-END_FUNCTION_IMPL
+END_FUNCTION_IMPL;
 
 FUNCTION_IMPL(Rectangle, GetSideLength, int side_idx, int * ret_val)
 {
 	*ret_val= side_idx == 0 ? _this->hight : _this->width;
 }
-END_FUNCTION_IMPL
+END_FUNCTION_IMPL;
 ```
 
 And finally, you **MUST** repeat once again the functions list, this time for binding them to the vTable of the class:
@@ -74,3 +77,6 @@ END_INIT_CLASS
 
 And your class is ready to use!
 Dtors will be called auto-magically if you'll follow the instructions in this wiki :)
+
+## Using instructions:
+
