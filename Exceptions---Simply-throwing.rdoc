@@ -30,5 +30,16 @@ END_FUN
 There's only one possible **CATCH** statement. And there's a mandatory END_TRY; after the try-block ends.
 
 === ! IMPORTANT ! 
-Don't use ```c break; ``` statement in loops, instead use the ```c BREAK; ``` macro.
-The reason is that the exception mechanism implementation uses fake loops and break statements, for being both cross-platform and safe (in the sense of stack unwinding). So this is the only price you should pay: BREAK instead of break. I think it's worthwhile, don't you :) ?
+Don't use 
+```cpp
+ break; 
+```
+
+statement in loops, instead use the 
+
+```cpp
+ BREAK;
+```
+
+macro.
+The reason is that the exception mechanism implementation uses fake loops and break statements, for being both cross-platform and safe (in the sense of stack unwinding). So this is the only price you should pay: *BREAK* instead of *break*. I think it's worthwhile, don't you :) ?
