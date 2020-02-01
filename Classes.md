@@ -1,5 +1,7 @@
 # Classes
 
+All files mentioned here can be found in the COOP_C_TestProxy project
+
 ## In the H file:
 ```c
 #ifndef __MY__RECTANGLE__H__
@@ -79,4 +81,30 @@ And your class is ready to use!
 Dtors will be called auto-magically if you'll follow the instructions in this wiki :)
 
 ## Using instructions:
+in some other C file:
+for creating an object:
+```c
+CREATE_OBJECT(/*class name:*/Rectangle, /*instance name:*/Rect), /*ctor params:*/ 10, 3);
+```
+And for calling a function:
+```c
+FUN(&Rect, GetArea), & retVal CALL;
+```
+e.g  (taken from ClassUnitTest.c file in the COOP_C_TestProxy project):
+```c
+IMPL_FUN(Rectangle_SanityTest)
+{
+	// Arrange
+	CREATE_OBJECT(Rectangle, Rect), 10, 3);
 
+	// Act
+	int retVal = 0;
+	FUN(&Rect, GetArea), & retVal CALL;
+	
+	// Assert
+	ASSERT(retVal == 10 * 3);
+
+}END_FUN
+```
+
+Have fun!
