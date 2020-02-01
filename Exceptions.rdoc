@@ -1,0 +1,30 @@
+== Two ways of throwing:
+1. Without any message:
+```cpp
+THROW;
+```
+2. With an error message: NOTE! Only last error message is kept (in case of several throws caused by each other)
+```cpp
+THROW_MSG("This is my error message");
+```
+Currently only (const char *) type of messages are supported (otherwise watch out).
+
+== One way of catching:
+```cpp
+IMPL_FUN(RectangleArea, int width, int height, int * out_area)
+{
+   TRY
+   {
+      if (width < 0 || height < 0)
+         THROW_MSG(whatToThrow);
+      
+      *out_area = width * height;
+   }CATCH{
+      *out_area = -1;
+   }END_TRY;
+}
+END_FUN
+
+```
+
+There's only one possible **CATCH** statement. And there's a mandatory END_TRY; after the try-block ends.
