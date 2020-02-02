@@ -1,13 +1,13 @@
 Memory can be managed by the usual heap or by an internal stack-based memory manager.
 The usage is the same, but the initialization is different.
 
-For initializing stack-based memory manager, at the beginning of your main(), call:
+For initializing stack-based memory manager, at the beginning of your main(), create an object of memory manager. It will initialize the global memory manager in its constructor and free it when it goes out of scope:
 ```c
-CreateGlobalCache(mem_size_in_bytes, STACK_BASED_MEMORY);
+CREATE(MemoryManager, memManager), mem_size_in_bytes, STACK_BASED_MEMORY);
 ```
 Or, for usual heap-based memory:
 ```c
-CreateGlobalCache(mem_size_in_bytes, HEAP_BASED_MEMORY);
+CREATE(MemoryManager, memManager), mem_size_in_bytes, HEAP_BASED_MEMORY);
 ```
 Then, you can use the NEW macro for allocating memory, both for arrays:
 ```c
