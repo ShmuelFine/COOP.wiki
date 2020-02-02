@@ -10,4 +10,4 @@ Just add the COOP/COOP folder to your project and #include "COOP.h". That's it :
 * ### Section 3: [Classes](https://github.com/ShmuelFine/COOP/wiki/Classes)
 * ### Section 4: [Scopes](https://github.com/ShmuelFine/COOP/wiki/Scopes)
 * ### Section 5: [Inheritance](https://github.com/ShmuelFine/COOP/wiki/Inheritance)
-* ### Section 6: Memory management, switching between Heap and Stack-based memory management.
+* ### Section 6: [Memory management](https://github.com/ShmuelFine/COOP/wiki/Memory-Management)
