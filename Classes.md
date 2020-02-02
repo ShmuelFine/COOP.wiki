@@ -84,7 +84,7 @@ Dtors will be called auto-magically if you'll follow the instructions in this wi
 in some other C file:
 for creating an object:
 ```c
-CREATE_OBJECT(/*class name:*/Rectangle, /*instance name:*/Rect), /*ctor params:*/ 10, 3);
+CREATE(/*class name:*/Rectangle, /*instance name:*/Rect), /*ctor params:*/ 10, 3);
 ```
 And for calling a function, use the FUN and CALL macros:
 ```c
@@ -95,7 +95,7 @@ e.g  (taken from ClassUnitTest.c file in the COOP_C_TestProxy project):
 FUN_IMPL(Rectangle_SanityTest)
 {
 	// Arrange
-	CREATE_OBJECT(Rectangle, Rect), 10, 3);
+	CREATE(Rectangle, Rect), 10, 3);
 
 	// Act
 	int retVal = 0;
