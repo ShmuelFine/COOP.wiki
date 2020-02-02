@@ -11,7 +11,7 @@ Currently only (const char *) type of messages are supported (otherwise watch ou
 
 == One way of catching:
 ```cpp
-IMPL_FUN(RectangleArea, int width, int height, int * out_area)
+FUN_IMPL(RectangleArea, int width, int height, int * out_area)
 {
    TRY
    {
