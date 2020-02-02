@@ -1,6 +1,9 @@
 # Welcome to the COOP wiki!
 
-## This wiki serves as a tutorial of using COOP.
+## Getting started
+Just add the COOP/COOP folder to your project and #include "COOP.h". That's it :)
+
+## COOP SDK Crash course:
 
 * ### Section 1: [Simple Functions](https://github.com/ShmuelFine/COOP/wiki/Simple-Functions)
 * ### Section 2: [Exceptions](https://github.com/ShmuelFine/COOP/wiki/Exceptions)
